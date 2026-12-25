@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finals in Three Sheets — Turn panic into a plan</title>
+<meta name="description" content="Paste a syllabus. Get a knowledge map, high-yield questions, a mistake log, and a day-by-day finals plan. No account. No uploads.">
+<style>
+:root{--ink:#14142b;--muted:#5b5f7a;--paper:#fffdf7;--violet:#6c4cf1;--violet2:#9b5cff;--teal:#00b8a9;--amber:#ffb020;--pink:#ff5d8f;--line:#e7e3ff;--shadow:0 20px 50px rgba(60,40,160,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:
+ radial-gradient(900px 500px at 85% -10%,#ffe3ef 0,transparent 60%),
+ radial-gradient(900px 600px at -10% 0,#d9f6f2 0,transparent 55%),
+ linear-gradient(180deg,#f4f1ff,#fffdf7 420px)}
+a{color:var(--violet)}
+.wrap{max-width:1220px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:950;letter-spacing:-.03em;font-size:20px}.logo span{color:var(--violet)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(60,40,160,.08)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:26px 0 34px}
+@media(max-width:920px){.hero{grid-template-columns:1fr}}
+.eyebrow{color:var(--violet);font-weight:950;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(44px,7vw,82px);line-height:.94;letter-spacing:-.055em;margin:12px 0}
+h1 .hl{background:linear-gradient(92deg,var(--violet),var(--pink) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;line-height:1.6;color:var(--muted);max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+button{border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:15px;cursor:pointer;transition:.18s}
+button:hover{transform:translateY(-2px)}button:active{transform:none}
+.primary{background:linear-gradient(92deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 14px 30px rgba(108,76,241,.35)}
+.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:14px;font-weight:700}
+.trust b{color:var(--ink)}
+/* fanned sheets visual */
+.fan{position:relative;min-height:380px}
+.mini{position:absolute;width:72%;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.mini h3{margin:0 0 10px;font-size:17px}.mini p{margin:7px 0;color:var(--muted);font-size:14px;line-height:1.45}
+.mini .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#fff;font-weight:950;margin-bottom:10px}
+.m1{left:0;top:26px;transform:rotate(-6deg)}.m1 .num{background:var(--violet)}
+.m2{left:15%;top:8px;transform:rotate(2deg);z-index:2}.m2 .num{background:var(--teal)}
+.m3{right:0;top:44px;transform:rotate(7deg)}.m3 .num{background:var(--pink)}
+.tick{color:var(--teal);font-weight:950}.barmini{height:9px;background:#eeeafd;border-radius:99px;overflow:hidden;margin-top:12px}
+.barmini i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--violet),var(--teal))}
+@media(max-width:560px){.fan{min-height:430px}.mini{width:82%}}
+/* app */
+.app{display:grid;grid-template-columns:390px 1fr;gap:20px;padding:10px 0 30px}
+@media(max-width:980px){.app{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 12px 34px rgba(60,40,160,.09)}
+.card h2{margin:0 0 6px;letter-spacing:-.02em}
+label{font-size:13px;font-weight:850;color:var(--muted);display:block;margin:16px 0 7px}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:3px solid #e3dcff;border-color:var(--violet)}
+textarea{min-height:230px;resize:vertical;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row button{padding:12px 18px}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#f6f3ff;border-radius:16px;padding:13px;text-align:center}
+.stat b{display:block;font-size:24px;letter-spacing:-.03em}.stat span{font-size:12px;color:var(--muted);font-weight:800}
+.progress{height:12px;background:#ece8ff;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--teal),var(--amber));transition:width .45s}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:1120px){.sheets{grid-template-columns:1fr}}
+.sheet{border-top:8px solid var(--violet);min-height:430px}
+.sheet:nth-child(2){border-top-color:var(--teal)}.sheet:nth-child(3){border-top-color:var(--pink)}
+.sheet h2{font-size:22px}.hint{color:var(--muted);font-size:14px;line-height:1.5}
+.chapter{font-weight:950;margin:18px 0 6px}
+ul{padding-left:19px;line-height:1.55;margin:6px 0}li{margin:7px 0}
+.topic{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.topic input{width:auto;margin-top:4px;accent-color:var(--violet)}
+.topic.done span{text-decoration:line-through;color:var(--muted)}
+.empty{background:#fff7e6;border:1px dashed #ffd88a;border-radius:14px;padding:14px;color:#7a5a12;line-height:1.5}
+.q{cursor:pointer}.q:hover{color:var(--violet)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:left;vertical-align:top}
+td input{padding:8px;border-radius:9px}.x{background:#fff0f4;color:#c2255c;padding:7px 11px}
+.plan{list-style:none;padding:0}.plan li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.day{flex:0 0 118px;font-weight:950}.day small{display:block;color:var(--muted);font-weight:750}
+.final-day{background:linear-gradient(92deg,#fff3d6,#ffe9f1);border-radius:14px;padding-left:12px!important;padding-right:12px!important}
+.flash{background:linear-gradient(135deg,#241b4d,#6c4cf1);color:#fff;border-radius:24px;padding:26px;margin-top:18px;box-shadow:var(--shadow)}
+.flash h2{margin:0}.flash p{color:#e6e0ff;line-height:1.6;min-height:52px;font-size:18px}
+.flash .secondary{border:0}
+footer{padding:26px 0 44px;color:var(--muted);font-size:14px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:850;transition:.3s;z-index:9;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+@media print{nav,.hero,.input-card,.flash,.no-print,footer{display:none!important}.app{display:block}.sheets{grid-template-columns:1fr}.card{box-shadow:none;break-inside:avoid;margin-bottom:14px}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Finals<span>·</span>Three Sheets</div><span class="pill">🎓 College / University · Cosmo Hacks 2026</span></nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Finals week, minus the panic</div>
+    <h1>300 slides.<br>3 sheets.<br><span class="hl">One plan.</span></h1>
+    <p class="lede">Paste your syllabus, pick your exam date, and turn an entire course into a <b>knowledge map</b>, <b>high-yield questions</b>, and a <b>mistake log</b> — with a day-by-day plan you can actually finish.</p>
+    <div class="cta">
+      <button class="primary" id="heroSample">▶ Try the 10-second demo</button>
+      <button class="secondary" onclick="document.getElementById('course').focus();document.getElementById('app').scrollIntoView()">Use my own course</button>
+    </div>
+    <div class="trust"><span>✓ <b>No account</b></span><span>✓ <b>No uploads</b> — stays in your browser</span><span>✓ <b>Print / PDF</b> ready</span><span>✓ Works offline</span></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <div class="mini m1"><span class="num">1</span><h3>Knowledge Map</h3><p><span class="tick">✓</span> Binary search trees<br><span class="tick">✓</span> AVL rotations<br>○ Dijkstra's algorithm</p><div class="barmini"><i></i></div></div>
+    <div class="mini m2"><span class="num">2</span><h3>High-Yield Questions</h3><p>“What's the classic exam trap in hash tables — and how do you avoid it?”</p><p><b>Say it out loud. If you can't, you don't know it yet.</b></p></div>
+    <div class="mini m3"><span class="num">3</span><h3>Mistake Log</h3><p>Missed it → why → correct idea.<br>Every error becomes points next time.</p></div>
+  </div>
+</header>
+
+<main class="app" id="app">
+  <section class="card input-card">
+    <h2>Your course</h2>
+    <p class="small">One topic per line. Start chapter lines with <b>#</b>. That's it.</p>
+    <label for="course">Course name</label>
+    <input id="course" placeholder="e.g. Data Structures">
+    <label for="exam">Exam date</label>
+    <input id="exam" type="date">
+    <label for="syllabus">Syllabus / notes outline</label>
+    <textarea id="syllabus" placeholder="# Trees&#10;Binary search trees&#10;AVL rotations&#10;# Graphs&#10;BFS and DFS&#10;Dijkstra's algorithm"></textarea>
+    <div class="row">
+      <button class="primary" id="generate">Generate my 3 sheets →</button>
+      <button class="secondary" id="sample">Load sample</button>
+      <button class="secondary" id="print">Print / PDF</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTopics">—</b><span>topics</span></div>
+      <div class="stat"><b id="statDays">—</b><span>days left</span></div>
+      <div class="stat"><b id="statPct">0%</b><span>reviewed</span></div>
+    </div>
+    <label>Review progress</label>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="progressText">Hit “Try the 10-second demo” or generate your own plan.</p>
+  </section>
+
+  <section>
+    <div class="sheets">
+      <article class="card sheet"><h2>1 · Knowledge Map</h2><p class="hint">The whole course on one sheet. Tick topics off — watch the bar move.</p><div id="map"><p class="empty">Your map appears here. The demo loads a full Data Structures course in one click.</p></div></article>
+      <article class="card sheet"><h2>2 · High-Yield Questions</h2><p class="hint">Self-test prompts for every topic. Click any question to send it to the flashcard below.</p><div id="questions"><p class="empty">Your question sheet appears here.</p></div></article>
+      <article class="card sheet"><h2>3 · Mistake Log</h2><p class="hint">Wrong answers are free points — if you write down <b>why</b> you missed them.</p>
+        <table><thead><tr><th>Question</th><th>Why I missed it</th><th>Correct idea</th><th></th></tr></thead><tbody id="mistakes"></tbody></table>
+        <div class="row no-print"><button class="secondary" id="addMistake">+ Add mistake</button></div>
+      </article>
+    </div>
+
+    <div class="flash no-print">
+      <h2>⚡ 60-second self-test</h2>
+      <p id="flashQ">Generate your sheets, then pull a random question. Answer out loud before you peek at your notes.</p>
+      <div class="row"><button class="secondary" id="flashBtn">Random question</button><button class="secondary" id="flashDone">I nailed it ✓</button></div>
+      <p class="small" style="color:#cfc6ff" id="flashScore"></p>
+    </div>
+
+    <article class="card" style="margin-top:18px"><h2>📅 Day-by-day plan</h2><p class="hint">Topics spread across the days you have left. The final day is protected: mistakes + mock questions, no new topics.</p><div id="plan"><p class="empty">Pick an exam date and generate to see your plan.</p></div></article>
+  </section>
+</main>
+
+<footer>
+  Built for <b>Cosmo Hacks 2026</b> — Tech for Student &amp; Community Life, College/University division.
+  AI tools helped write and debug the code; the idea, three-sheet structure, feature design, and testing are the author's.
+  Single static file, no backend, no tracking — your notes never leave this browser.
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={};try{state=JSON.parse(localStorage.getItem('threeSheets')||'{}')}catch(e){state={}}
+let allQuestions=[],flashWins=0,flashTotal=0;
+function save(){try{localStorage.setItem('threeSheets',JSON.stringify(state))}catch(e){}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function parse(text){
+  const chapters=[];let current={title:'Course topics',topics:[]};
+  text.split(/\n/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    if(line.startsWith('#')){if(current.topics.length)chapters.push(current);current={title:line.replace(/^#+\s*/,''),topics:[]};}
+    else current.topics.push(line.replace(/^[-*•]\s*/,''));
+  });
+  if(current.topics.length)chapters.push(current);
+  return chapters;
+}
+const templates=[
+ t=>`Explain ${t} in your own words, without looking.`,
+ t=>`What's the classic exam trap in ${t} — and how do you avoid it?`,
+ t=>`Give a tiny example of ${t}, then break it: when does it fail?`
+];
+function render(announce){
+  const chapters=parse($('syllabus').value);
+  const topics=chapters.flatMap(c=>c.topics);
+  if(!topics.length){toast('Paste at least one topic — or try the demo.');return;}
+  state.done=state.done||{};
+  $('map').innerHTML=chapters.map(c=>`<div class="chapter">${esc(c.title)}</div><ul style="list-style:none;padding-left:2px">`+
+    c.topics.map(t=>`<li><label class="topic ${state.done[t]?'done':''}"><input type="checkbox" data-topic="${esc(t)}" ${state.done[t]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')+'</ul>').join('');
+  document.querySelectorAll('[data-topic]').forEach(cb=>cb.onchange=()=>{
+    state.done[cb.dataset.topic]=cb.checked;save();
+    cb.closest('.topic').classList.toggle('done',cb.checked);progress(topics);
+  });
+  allQuestions=[];
+  $('questions').innerHTML=chapters.map(c=>`<div class="chapter">${esc(c.title)}</div><ul>`+
+    c.topics.flatMap((t,i)=>[templates[i%templates.length](t),templates[(i+1)%templates.length](t)])
+      .map(q=>{allQuestions.push(q);return `<li class="q" data-q="${esc(q)}">${esc(q)}</li>`}).join('')+'</ul>').join('');
+  document.querySelectorAll('.q').forEach(li=>li.onclick=()=>{$('flashQ').textContent=li.dataset.q;document.querySelector('.flash').scrollIntoView({behavior:'smooth',block:'center'})});
+  const exam=$('exam').value?new Date($('exam').value+'T09:00:00'):null;
+  const today=new Date();today.setHours(9,0,0,0);
+  const days=exam?Math.max(1,Math.round((exam-today)/86400000)):7;
+  const studyDays=Math.max(1,days-1),perDay=Math.ceil(topics.length/studyDays);
+  let html='<ul class="plan">';
+  for(let d=0;d<studyDays;d++){
+    const slice=topics.slice(d*perDay,(d+1)*perDay);if(!slice.length)break;
+    const date=new Date(today.getTime()+d*86400000);
+    html+=`<li><div class="day">Day ${d+1}<small>${date.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</small></div><div>${slice.map(esc).join(' · ')}</div></li>`;
+  }
+  const last=new Date(today.getTime()+(days-1)*86400000);
+  html+=`<li class="final-day"><div class="day">Final day<small>${last.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</small></div><div><b>Mistake-log review + timed mock questions.</b> No new topics. Sleep early — memory consolidates overnight.</div></li></ul>`;
+  $('plan').innerHTML=html;
+  $('statTopics').textContent=topics.length;$('statDays').textContent=days;
+  state.course=$('course').value;state.exam=$('exam').value;state.syllabus=$('syllabus').value;save();
+  progress(topics);
+  if(announce)toast(`Done — ${topics.length} topics, ${days} days, 3 sheets. You've got this.`);
+}
+function progress(topics){
+  const done=topics.filter(t=>state.done&&state.done[t]).length;
+  const pct=topics.length?Math.round(done/topics.length*100):0;
+  $('bar').style.width=pct+'%';$('statPct').textContent=pct+'%';
+  $('progressText').textContent=pct===100?`All ${topics.length} topics reviewed. Final-day mode: mistakes + mocks only. 🎉`
+    :`${done} of ${topics.length} topics reviewed (${pct}%). ${pct>=50?'Over halfway — keep going.':'One topic at a time.'}`;
+}
+function mistakeRow(m){
+  m=m||{};const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input placeholder="Question"></td><td><input placeholder="Careless / concept gap"></td><td><input placeholder="Correct idea"></td><td><button class="x" type="button" aria-label="Delete">×</button></td>`;
+  const inputs=tr.querySelectorAll('input');
+  inputs[0].value=m.q||'';inputs[1].value=m.why||'';inputs[2].value=m.fix||'';
+  tr.querySelector('button').onclick=()=>{tr.remove();persistMistakes()};
+  inputs.forEach(i=>i.oninput=persistMistakes);
+  $('mistakes').appendChild(tr);
+}
+function persistMistakes(){
+  state.mistakes=[...$('mistakes').rows].map(r=>{const v=[...r.querySelectorAll('input')].map(i=>i.value);return{q:v[0],why:v[1],fix:v[2]}});
+  save();
+}
+function loadSample(){
+  $('course').value='Data Structures';
+  const d=new Date(Date.now()+6*86400000);$('exam').value=d.toISOString().slice(0,10);
+  $('syllabus').value=['# Linear structures','Arrays vs linked lists','Stacks and queues','Hash tables and collisions','# Trees','Binary search trees','AVL rotations','Heaps and priority queues','# Graphs',"BFS and DFS","Dijkstra's algorithm",'Minimum spanning trees','# Sorting','Quicksort average vs worst case','Merge sort stability'].join('\n');
+  render(true);
+  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+}
+$('generate').onclick=()=>render(true);
+$('sample').onclick=loadSample;
+$('heroSample').onclick=loadSample;
+$('print').onclick=()=>window.print();
+$('addMistake').onclick=()=>mistakeRow();
+$('flashBtn').onclick=()=>{
+  if(!allQuestions.length){toast('Generate your sheets first — try the demo.');return;}
+  $('flashQ').textContent=allQuestions[Math.floor(Math.random()*allQuestions.length)];flashTotal++;
+  $('flashScore').textContent=`${flashWins} nailed out of ${flashTotal} pulled.`;
+};
+$('flashDone').onclick=()=>{
+  if(!flashTotal){toast('Pull a question first.');return;}
+  flashWins++;$('flashScore').textContent=`${flashWins} nailed out of ${flashTotal} pulled. ${flashWins>=3?'Exam-ready energy. 🔥':''}`;
+  toast('Nice. That one is yours now.');
+};
+if(state.course)$('course').value=state.course;
+if(state.exam)$('exam').value=state.exam;
+if(state.syllabus){$('syllabus').value=state.syllabus;render(false);}
+(state.mistakes&&state.mistakes.length?state.mistakes:[{q:'AVL rotation direction',why:'Mixed up left/right cases',fix:'Rotate toward the heavy side'}]).forEach(mistakeRow);
+</script>
+</body>
+</html>
